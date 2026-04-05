@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Happy Birthday Sharon ✨ | Click Through Magic</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      user-select: none;
+    }
+
+    body {
+      font-family: 'Segoe UI', 'Poppins', 'Quicksand', system-ui, -apple-system, 'Pacifico', cursive, sans-serif;
+      background: linear-gradient(145deg, #ffdde1 0%, #ee9ca7 100%);
+      min-height: 100vh;
+      overflow: hidden;
+      position: relative;
+      height: 100vh;
+      width: 100vw;
+    }
+
+    /* main container for all pages */
+    .page {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      text-align: center;
+      background: radial-gradient(circle at center, #ffe6f0, #ffb7c5);
+      transition: opacity 0.5s ease, visibility 0.5s ease;
+      opacity: 1;
+      visibility: visible;
+      z-index: 10;
+      padding: 20px;
+      cursor: pointer;
+      overflow-y: auto;
+    }
+
+    .page.hide {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    /* click hint */
+    .click-hint {
+      position: absolute;
+      bottom: 30px;
+      left: 0;
+      right: 0;
+      font-size: 1rem;
+      background: rgba(0,0,0,0.1);
+      backdrop-filter: blur(5px);
+      width: fit-content;
+      margin: 0 auto;
+      padding: 8px 20px;
+      border-radius: 50px;
+      color: #a13e4b;
+      font-weight: 500;
+      pointer-events: none;
+      animation: bounce 1.5s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(5px); }
+    }
+
+    /* COUNTDOWN PAGE */
+    #countdownPage .countdown-number {
+      font-size: 8rem;
+      font-weight: 900;
+      color: #ff4d6d;
+      text-shadow: 8px 8px 20px rgba(0,0,0,0.2);
+      background: rgba(255,255,240,0.8);
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+      animation: pulseGlow 1s infinite;
+      margin: 0 auto;
+    }
+
+    @keyframes pulseGlow {
+      0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255,77,109,0.4);}
+      70% { transform: scale(1.05); box-shadow: 0 0 0 15px rgba(255,77,109,0);}
+      100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255,77,109,0);}
+    }
+
+    .countdown-sub {
+      margin-top: 30px;
+      font-size: 1.6rem;
+      font-weight: 600;
+      color: #a11e3a;
+    }
+
+    /* BIRTHDAY PAGE */
+    #birthdayPage h1 {
+      font-size: 4rem;
+      background: linear-gradient(135deg, #c31432, #ff6b6b, #f9d423);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      font-weight: 900;
+      margin-bottom: 1rem;
+    }
+    .bday-name {
+      font-size: 3.8rem;
+      font-family: 'Pacifico', cursive;
+      color: #fff0d0;
+      text-shadow: 5px 5px 0 #c2185b;
+      margin: 15px 0;
+    }
+    .birthday-emoji {
+      font-size: 4rem;
+      margin-top: 20px;
+    }
+
+    /* WISH PAGE */
+    #wishPage {
+      background: linear-gradient(145deg, #f5e7d3, #ffcfb6);
+    }
+    .wish-card {
+      background: rgba(255,248,235,0.96);
+      padding: 2rem 2rem;
+      border-radius: 80px;
+      max-width: 90%;
+      box-shadow: 0 25px 45px rgba(0,0,0,0.2);
+      backdrop-filter: blur(4px);
+    }
+    .wish-card h2 {
+      font-size: 2.8rem;
+      color: #ff8c42;
+      margin-bottom: 1rem;
+    }
+    .wish-card p {
+      font-size: 1.5rem;
+      color: #5a3e2b;
+      margin: 1rem 0;
+    }
+    .candle-icon {
+      font-size: 4rem;
+      margin: 1rem;
+      animation: flicker 1s infinite;
+    }
+    @keyframes flicker {
+      0% { opacity: 0.8; text-shadow: 0 0 2px orange;}
+      100% { opacity: 1; text-shadow: 0 0 12px gold;}
+    }
+    .wish-timer {
+      margin-top: 20px;
+      font-size: 0.9rem;
+      color: #bd7a3a;
+    }
+
+    /* CAKE PAGE (swipe to cut) */
+    #cakePage {
+      background: #fceaea;
+    }
+    .cake-container {
+      background: #fff6e8;
+      border-radius: 70px;
+      padding: 25px 30px 35px;
+      box-shadow: 0 30px 35px rgba(0,0,0,0.2);
+      text-align: center;
+      max-width: 550px;
+      width: 90%;
+      cursor: default;
+    }
+    .cake-emoji {
+      font-size: 7rem;
+      transition: transform 0.2s;
+      display: inline-block;
+      margin: 10px;
+    }
+    .swipe-area {
+      background: #ffe0c0;
+      border-radius: 60px;
+      padding: 20px;
+      margin: 20px 0;
+      border: 2px dashed #ffaa66;
+      cursor: grab;
+      transition: background 0.2s;
+    }
+    .swipe-area:active {
+      cursor: grabbing;
+    }
+    .instruction {
+      font-size: 1.2rem;
+      font-weight: bold;
+      color: #b45f2b;
+    }
+    .cut-progress {
+      margin: 15px 0;
+      font-size: 1.3rem;
+      font-weight: bold;
+      color: #e06c2e;
+    }
+    #cakeCanvas {
+      font-size: 6rem;
+      letter-spacing: 6px;
+    }
+    .cut-btn-sim {
+      background: #ffaa77;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 40px;
+      font-weight: bold;
+      font-size: 1.1rem;
+      margin-top: 15px;
+      cursor: pointer;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      transition: 0.1s;
+    }
+    .cut-btn-sim:active {
+      transform: scale(0.96);
+    }
+
+    /* FINAL BLESSINGS PAGE */
+    #finalPage {
+      background: linear-gradient(125deg, #fbc2c2, #f7b8d3);
+    }
+    .final-message-box {
+      background: rgba(255,255,245,0.95);
+      padding: 2rem;
+      border-radius: 65px;
+      max-width: 85%;
+      backdrop-filter: blur(10px);
+      cursor: default;
+    }
+    .final-message-box p {
+      font-size: 1.7rem;
+      margin: 20px 0;
+      line-height: 1.4;
+      color: #2c1a12;
+      font-weight: 500;
+    }
+    .blessing {
+      font-style: italic;
+      font-size: 1.9rem;
+      font-weight: bold;
+      color: #b3413a;
+      background: #fff0c0;
+      display: inline-block;
+      padding: 10px 30px;
+      border-radius: 60px;
+    }
+    .heart-rain {
+      margin-top: 20px;
+      font-size: 2rem;
+    }
+    #replayButton {
+      background: #ff758c;
+      border: none;
+      color: white;
+      padding: 12px 24px;
+      border-radius: 50px;
+      font-size: 1.1rem;
+      cursor: pointer;
+      margin-top: 20px;
+      transition: 0.2s;
+    }
+    #replayButton:active {
+      transform: scale(0.96);
+    }
+    @media (max-width: 550px) {
+      .countdown-number { width: 150px; height: 150px; font-size: 5rem; }
+      #birthdayPage h1 { font-size: 2.2rem; }
+      .bday-name { font-size: 2rem; }
+      .final-message-box p { font-size: 1.2rem; }
+      .wish-card h2 { font-size: 2rem; }
+      .wish-card p { font-size: 1.2rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- PAGE 1: COUNTDOWN 3 2 1 (click to start) -->
+<div id="countdownPage" class="page">
+  <div class="countdown-number" id="countdownNumber">3</div>
+  <div class="countdown-sub">🎈 Click anywhere to start the celebration 🎈</div>
+  <div class="click-hint">✨ Click to begin ✨</div>
+</div>
+
+<!-- PAGE 2: HAPPY BIRTHDAY SHARON -->
+<div id="birthdayPage" class="page hide">
+  <h1>🎂 HAPPY BIRTHDAY 🎂</h1>
+  <div class="bday-name">✨ SHARON ✨</div>
+  <div class="birthday-emoji">🎉🎊🎁🎈🎀</div>
+  <p style="margin-top: 25px; font-size:1.4rem; font-weight:500;">A magical day for a magical soul 💖</p>
+  <div class="click-hint">👉 Click to make a wish 👈</div>
+</div>
+
+<!-- PAGE 3: MAKE A WISH PAGE (click to continue after reading) -->
+<div id="wishPage" class="page hide">
+  <div class="wish-card">
+    <h2>🌟 Make a Wish 🌟</h2>
+    <div class="candle-icon">🕯️✨🕯️</div>
+    <p>Close your eyes, think of your deepest desire...</p>
+    <p>💫 Let the universe listen 💫</p>
+    <div style="font-size: 2rem;">🤞🍀🤞</div>
+    <p class="wish-timer">✨ When you're ready, click to reveal the cake ✨</p>
+  </div>
+  <div class="click-hint">👉 Click after your wish 👈</div>
+</div>
+
+<!-- PAGE 4: CAKE & SWIPE TO CUT -->
+<div id="cakePage" class="page hide">
+  <div class="cake-container">
+    <h2 style="color:#bc5a2c;">🎂 Beautiful Birthday Cake 🎂</h2>
+    <div id="cakeCanvas" class="cake-emoji">🎂</div>
+    <div class="swipe-area" id="swipeZone">
+      <div class="instruction">👉 SWIPE across the cake 👈 <br> (drag finger or mouse from left to right)</div>
+      <div class="swipe-indicator" style="font-size:1.8rem;">⬅️ ➡️</div>
+      <div class="cut-progress" id="cutProgressMsg">✨ Swipe to cut the first slice ✨</div>
+      <div id="cutFeedback" style="font-size:1rem; margin-top: 10px;"></div>
+    </div>
+    <button class="cut-btn-sim" id="simulateCutBtn">🔪 Auto-cut cake</button>
+  </div>
+  <div class="click-hint" style="background: rgba(0,0,0,0.05);">✨ Swipe the cake above ✨</div>
+</div>
+
+<!-- PAGE 5: FINAL BLESSINGS & HAPPY BIRTHDAY LINES -->
+<div id="finalPage" class="page hide">
+  <div class="final-message-box">
+    <div style="font-size: 3rem;">🎂🍰✨🎈</div>
+    <p><strong>🎈 Happy Birthday, dear Sharon! 🎈</strong></p>
+    <p>💖If God exists, He will make your life happier,<br> He will remove your sadness and make your life more colorful and more beautiful. </p>
+    <p> I pray to God for that — today and always. </p>
+    <p>sry for making ur life boring </p>
+    <div class="blessing">🙏 May every dawn bring you joy 🙏</div>
+    <div class="heart-rain">💗💕💗💕💗✨💖</div>
+    <p style="margin-top: 20px; font-size: 1.2rem;">You deserve all the love & magic ✨</p>
+    <button id="replayButton">🎁 Relive the magic 🎁</button>
+  </div>
+</div>
+
+<script>
+  (function() {
+    // Get all pages
+    const countdownPage = document.getElementById('countdownPage');
+    const birthdayPage = document.getElementById('birthdayPage');
+    const wishPage = document.getElementById('wishPage');
+    const cakePage = document.getElementById('cakePage');
+    const finalPage = document.getElementById('finalPage');
+    
+    // Helper: show only selected page, hide others
+    function showPage(pageToShow) {
+      const pages = [countdownPage, birthdayPage, wishPage, cakePage, finalPage];
+      pages.forEach(page => {
+        if (page === pageToShow) {
+          page.classList.remove('hide');
+        } else {
+          page.classList.add('hide');
+        }
+      });
+    }
+    
+    // --- COUNTDOWN LOGIC (click to start countdown sequence) ---
+    let countdownActive = false;
+    let countdownInterval = null;
+    let countdownValue = 3;
+    const countdownNumberSpan = document.getElementById('countdownNumber');
+    
+    // Function to start the countdown animation on click
+    function startCountdown() {
+      if (countdownActive) return;
+      countdownActive = true;
+      countdownValue = 3;
+      countdownNumberSpan.textContent = "3";
+      
+      countdownInterval = setInterval(() => {
+        countdownValue--;
+        if (countdownValue >= 1) {
+          countdownNumberSpan.textContent = countdownValue;
+          // tiny haptic feedback (optional)
+        } else {
+          // countdown finished -> move to birthday page
+          clearInterval(countdownInterval);
+          countdownInterval = null;
+          showPage(birthdayPage);
+          // add spark effect
+          triggerSparkles();
+        }
+      }, 1000);
+    }
+    
+    function triggerSparkles() {
+      const bdayDiv = document.querySelector('#birthdayPage .birthday-emoji');
+      if (bdayDiv) {
+        bdayDiv.innerHTML = "🎉✨🎊🎈✨🎉🎊🎈🎀✨";
+        setTimeout(() => {
+          if (bdayDiv) bdayDiv.innerHTML = "🎉🎊🎁🎈🎀";
+        }, 1500);
+      }
+    }
+    
+    // Add click listener to countdown page to begin countdown
+    if (countdownPage) {
+      countdownPage.addEventListener('click', (e) => {
+        // prevent if already started
+        if (!countdownActive) {
+          startCountdown();
+        }
+      });
+    }
+    
+    // --- BIRTHDAY PAGE: click to go to WISH page ---
+    if (birthdayPage) {
+      birthdayPage.addEventListener('click', (e) => {
+        // avoid if clicking on any inner element that might bubble, but it's fine
+        showPage(wishPage);
+      });
+    }
+    
+    // --- WISH PAGE: click to go to CAKE page (no automatic timer, user click) ---
+    if (wishPage) {
+      wishPage.addEventListener('click', (e) => {
+        showPage(cakePage);
+        // reinitialize cake cutting logic every time we show cake page
+        initCakeCutting();
+      });
+    }
+    
+    // --- CAKE CUTTING LOGIC (swipe + optional auto button) ---
+    let cutActivated = false;
+    let swipeStartX = 0;
+    let swipeEndX = 0;
+    let isSwiping = false;
+    const cakeCanvas = document.getElementById('cakeCanvas');
+    const cutProgressMsg = document.getElementById('cutProgressMsg');
+    const cutFeedback = document.getElementById('cutFeedback');
+    const swipeZone = document.getElementById('swipeZone');
+    const simulateBtn = document.getElementById('simulateCutBtn');
+    
+    function performCut() {
+      if (cutActivated) return;
+      cutActivated = true;
+      // change cake appearance
+      if (cakeCanvas) cakeCanvas.innerHTML = "🍰🔪✨";
+      cakeCanvas.style.transform = "scale(1.1)";
+      if (cutProgressMsg) cutProgressMsg.innerHTML = "🎉 CAKE CUT! 🎉 Wonderful!";
+      if (cutFeedback) cutFeedback.innerHTML = "💖 You cut the cake! A new sweet beginning 💖";
+      // after 1.2 seconds move to final page
+      setTimeout(() => {
+        showPage(finalPage);
+      }, 1500);
+    }
+    
+    // swipe detection (touch + mouse)
+    function initCakeCutting() {
+      // reset cut flag for this cake session
+      cutActivated = false;
+      if (cakeCanvas) {
+        cakeCanvas.innerHTML = "🎂";
+        cakeCanvas.style.transform = "";
+      }
+      if (cutProgressMsg) cutProgressMsg.innerHTML = "✨ Swipe across the cake to cut ✨";
+      if (cutFeedback) cutFeedback.innerHTML = "";
+      
+      const zone = swipeZone;
+      if (!zone) return;
+      
+      // remove previous listeners to avoid duplicates
+      zone.removeEventListener('touchstart', handleTouchStart);
+      zone.removeEventListener('touchmove', handleTouchMove);
+      zone.removeEventListener('touchend', handleTouchEnd);
+      zone.removeEventListener('mousedown', handleMouseDown);
+      window.removeEventListener('mousemove', handleMouseMove);
+      window.removeEventListener('mouseup', handleMouseUp);
+      
+      // touch events
+      zone.addEventListener('touchstart', handleTouchStart);
+      zone.addEventListener('touchmove', handleTouchMove);
+      zone.addEventListener('touchend', handleTouchEnd);
+      // mouse events
+      zone.addEventListener('mousedown', handleMouseDown);
+      
+      function handleTouchStart(e) {
+        e.preventDefault();
+        const touch = e.touches[0];
+        swipeStartX = touch.clientX;
+        isSwiping = true;
+        if (cutFeedback) cutFeedback.innerHTML = "👉 Keep swiping right...";
+      }
+      
+      function handleTouchMove(e) {
+        if (!isSwiping || cutActivated) return;
+        const touch = e.touches[0];
+        swipeEndX = touch.clientX;
+        const deltaX = swipeEndX - swipeStartX;
+        if (deltaX > 50) {  // threshold to cut
+          e.preventDefault();
+          if (!cutActivated) performCut();
+          isSwiping = false;
+        } else if (deltaX < -30) {
+          if (cutFeedback) cutFeedback.innerHTML = "⬅️ Swipe from left to right! Try again ➡️";
+        } else {
+          const percent = Math.min(100, Math.max(0, Math.floor(deltaX / 1.5)));
+          if (cutFeedback) cutFeedback.innerHTML = `Cut progress: ${percent}% ➡️ swipe more`;
+        }
+      }
+      
+      function handleTouchEnd() {
+        isSwiping = false;
+        if (!cutActivated && cutFeedback) cutFeedback.innerHTML = "💫 Swipe again from left to right across the cake!";
+      }
+      
+      function handleMouseDown(e) {
+        e.preventDefault();
+        swipeStartX = e.clientX;
+        isSwiping = true;
+        if (cutFeedback) cutFeedback.innerHTML = "👉 Drag mouse rightward...";
+        window.addEventListener('mousemove', handleMouseMove);
+        window.addEventListener('mouseup', handleMouseUp);
+      }
+      
+      function handleMouseMove(e) {
+        if (!isSwiping || cutActivated) return;
+        swipeEndX = e.clientX;
+        const deltaX = swipeEndX - swipeStartX;
+        if (deltaX > 50) {
+          e.preventDefault();
+          if (!cutActivated) performCut();
+          isSwiping = false;
+          cleanupMouseEvents();
+        } else if (deltaX < -30) {
+          if (cutFeedback) cutFeedback.innerHTML = "⬅️ Swipe right only!";
+        } else {
+          const percent = Math.min(100, Math.max(0, Math.floor(deltaX / 1.2)));
+          if (cutFeedback) cutFeedback.innerHTML = `Cut progress: ${percent}% → keep dragging`;
+        }
+      }
+      
+      function handleMouseUp() {
+        isSwiping = false;
+        cleanupMouseEvents();
+        if (!cutActivated && cutFeedback) cutFeedback.innerHTML = "✨ Try swiping from left edge of cake ✨";
+      }
+      
+      function cleanupMouseEvents() {
+        window.removeEventListener('mousemove', handleMouseMove);
+        window.removeEventListener('mouseup', handleMouseUp);
+      }
+      
+      // simulate cut button
+      if (simulateBtn) {
+        simulateBtn.onclick = (e) => {
+          e.stopPropagation();
+          if (!cutActivated) {
+            performCut();
+          } else {
+            if (cutFeedback) cutFeedback.innerHTML = "Cake already cut! Moving to blessings...";
+          }
+        };
+      }
+    }
+    
+    // --- FINAL PAGE: replay button to restart entire experience ---
+    const replayBtn = document.getElementById('replayButton');
+    if (replayBtn) {
+      replayBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        resetEntireJourney();
+      });
+    }
+    
+    // Fully reset the whole sequence (countdown to start, clean state)
+    function resetEntireJourney() {
+      // clear any active countdown interval
+      if (countdownInterval) {
+        clearInterval(countdownInterval);
+        countdownInterval = null;
+      }
+      countdownActive = false;
+      cutActivated = false;
+      // reset countdown number display
+      if (countdownNumberSpan) countdownNumberSpan.textContent = "3";
+      // show countdown page again
+      showPage(countdownPage);
+      // reset any leftover cake UI if needed
+      if (cakeCanvas) cakeCanvas.innerHTML = "🎂";
+      // reinitialize cake cutting flag but not call init until cake page shows again
+      // also remove potential swipe leftovers
+      const zone = swipeZone;
+      if (zone) {
+        // just to be clean, but next time cake page appears initCakeCutting will be called again.
+      }
+      // if any stuck timeouts, final page transition wont conflict
+    }
+    
+    // Additional: if someone clicks on cake page background accidentally, prevent navigation away from cake before cut.
+    if (cakePage) {
+      cakePage.addEventListener('click', (e) => {
+        // if click happens on cake container or button, do not change page, only allow cut.
+        // we don't want to auto advance before cutting. So we stop propagation if the target is inside cake container?
+        // but we need to allow only cut to advance. So we block page switching from cakePage click.
+        // However we already have a mechanism: only cut moves to final. So we prevent any click on cakePage from moving forward.
+        // This ensures user MUST cut the cake to proceed.
+        const isInsideInteractive = e.target.closest('.cake-container') || e.target.closest('#simulateCutBtn') || e.target.closest('#swipeZone');
+        if (!isInsideInteractive) {
+          // if click on background, do nothing and maybe show hint
+          const hintMsg = document.getElementById('cutFeedback');
+          if (hintMsg && !cutActivated) hintMsg.innerHTML = "🍰 Please swipe or cut the cake first! 🍰";
+          e.stopPropagation();
+        }
+      });
+    }
+    
+    // Make sure final page click doesn't cause any issues
+    if (finalPage) {
+      finalPage.addEventListener('click', (e) => {
+        // allow replay button but no other transitions
+        if (e.target.id !== 'replayButton') {
+          // do nothing, just prevent accidental transitions
+          e.stopPropagation();
+        }
+      });
+    }
+    
+    // Additionally: preload any style and for safety, the wish page and birthday page only move forward via click.
+    // Also prevent double transitions
+    console.log("✨ Birthday experience ready — Sharon, click through the magic! ✨");
+    
+    // Edge: if countdown page click starts, but also we need to ensure that multiple clicks don't restart interval
+    // startCountdown has guard.
+    
+    // Also add a subtle extra: if user clicks on countdown after it started, prevent re-trigger.
+    // we are good.
+    
+    // For better UX on cake page: reinitialize cake cutting each time cake page appears, but we already call init inside wish->cake click.
+    // Also if someone replays, reset cutActivated.
+    // Final extra: if after replay they go to cake, it will call initCakeCutting again from wish click.
+    // Since after reset, wishPage will be hidden, but user will click through birthday->wish->cake, all good.
+    // Additionally, for smoothness, disable body scroll on cake swipe
+    cakePage.addEventListener('touchmove', function(e) {
+      if (cakePage.classList.contains('hide') === false && !cutActivated) {
+        if (e.target.closest('#swipeZone')) {
+          e.preventDefault();
+        }
+      }
+    }, { passive: false });
+    
+    // For mouse drag inside swipe zone also prevent default to avoid text selection
+    if (swipeZone) {
+      swipeZone.addEventListener('dragstart', (e) => e.preventDefault());
+    }
+  })();
+</script>
+</body>
+</html>
